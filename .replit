@@ -1,0 +1,26 @@
+# Replit 配置文件
+
+# 运行命令
+run = "bash replit_start.sh"
+
+# 语言设置
+language = "rust"
+
+# 环境变量
+[env]
+DATABASE_URL = "sqlite://./prompts.db?mode=rwc"
+RUST_LOG = "info"
+PORT = "3000"
+
+# 部署配置
+[deployment]
+run = ["cargo", "run"]
+deploymentTarget = "cloud"
+
+# 开发配置
+[debugger]
+support = true
+
+# 编译配置
+[compile]
+command = ["cargo", "build"]

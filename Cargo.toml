@@ -1,0 +1,24 @@
+[package]
+name = "agent-prompt-web"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+axum = "0.7"
+tokio = { version = "1", features = ["full"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["fs", "cors", "trace"] }
+sea-orm = { version = "0.12", features = ["sqlx-sqlite", "runtime-tokio-native-tls", "macros"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+dotenvy = "0.15"
+anyhow = "1.0"
+thiserror = "1.0"
+tower-cookies = "0.10"
+async-trait = "0.1"
+futures = "0.3"
+
+[dev-dependencies]
+tower = { version = "0.4", features = ["util"] }
