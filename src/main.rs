@@ -51,7 +51,7 @@ async fn main() -> anyhow::Result<()> {
 
     // Build the application
     let app = create_app(db);
-    let addr = SocketAddr::from(([0, 0, 0, 0], 3000));
+    let addr = SocketAddr::from(([0, 0, 0, 0], 5000));
 
     info!("Listening on http://{}", addr);
 
