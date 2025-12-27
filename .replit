@@ -5,6 +5,7 @@ run = "bash replit_start.sh"
 
 # 语言设置
 language = "rust"
+modules = ["web", "rust-stable", "bash", "nix"]
 
 # 环境变量
 [env]
@@ -24,3 +25,6 @@ support = true
 # 编译配置
 [compile]
 command = ["cargo", "build"]
+
+[nix]
+channel = "stable-25_05"
