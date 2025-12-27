@@ -356,3 +356,13 @@ cargo update
 **祝使用愉快！** 🚀
 
 如有问题，请查看项目 README 或在 GitHub 提交 Issue。
+
+---
+
+## 🔗 项目推送说明
+
+如果您需要推送项目到GitHub，请查看：
+- `PUSH_INSTRUCTIONS.md` - 推送说明和认证方法
+- `MANUAL_PUSH.md` - 手动推送步骤
+
+项目仓库地址：https://github.com/gyc567/agentPromptWeb.git
