@@ -43,3 +43,32 @@ pub struct Category {
     pub count: i64,
     pub tags: Vec<String>,
 }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct BestPracticeSubmitRequest {
+    pub title: Option<String>,
+    pub content: String,
+    pub language: Option<String>,
+    pub category: Option<String>,
+    pub tags: Option<Vec<String>>,
+    pub source: Option<String>,
+    pub idempotency_key: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct BestPracticeError {
+    pub code: String,
+    pub message: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct BestPracticeSubmitResponse {
+    pub id: i64,
+    pub optimized_content: Option<String>,
+    pub status: String,
+    pub warnings: Option<Vec<String>>,
+    pub raw_hash: String,
+    pub model: Option<String>,
+    pub trace_id: String,
+    pub error: Option<BestPracticeError>,
+}

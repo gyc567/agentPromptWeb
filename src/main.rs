@@ -1,11 +1,11 @@
 use std::net::SocketAddr;
 
-use axum::routing::{get, post, delete, put};
+use axum::routing::{get, post, put};
 use axum::{Extension, Router};
 use sea_orm::{ConnectOptions, Database, DatabaseConnection};
 use tower_http::cors::{CorsLayer, Any};
 use tower_http::trace::TraceLayer;
-use tracing::{info, Level};
+use tracing::info;
 use tracing_subscriber::EnvFilter;
 
 mod model;
@@ -65,6 +65,8 @@ pub fn create_app(db: DatabaseConnection) -> Router {
     Router::new()
         // Health check
         .route("/health", get(health_check))
+        // MCP JSON-RPC endpoint
+        .route("/mcp", post(mcp_handler))
         // Prompt routes
         .route("/api/prompts", get(list_prompts).post(create_prompt))
         .route("/api/prompts/:id", get(get_prompt).put(update_prompt).delete(delete_prompt))
@@ -95,6 +97,58 @@ async fn run_migrations(db: &DatabaseConnection) -> Result<(), AppError> {
             created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
             updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
         )
+    "#;
+
+    db.execute(Statement::from_string(
+        db.get_database_backend(),
+        sql.to_string(),
+    ))
+    .await?;
+
+    // Create best practice prompts table
+    let sql = r#"
+        CREATE TABLE IF NOT EXISTS best_practice_prompts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title TEXT,
+            raw_content TEXT NOT NULL,
+            optimized_content TEXT,
+            language TEXT,
+            category TEXT,
+            tags TEXT,
+            source TEXT,
+            status TEXT NOT NULL,
+            raw_hash TEXT NOT NULL,
+            idempotency_key TEXT,
+            llm_model TEXT,
+            llm_prompt_version TEXT,
+            error_message TEXT,
+            warnings TEXT,
+            trace_id TEXT,
+            created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )
+    "#;
+
+    db.execute(Statement::from_string(
+        db.get_database_backend(),
+        sql.to_string(),
+    ))
+    .await?;
+
+    let sql = r#"
+        CREATE INDEX IF NOT EXISTS idx_best_practice_prompts_raw_hash
+        ON best_practice_prompts(raw_hash)
+    "#;
+
+    db.execute(Statement::from_string(
+        db.get_database_backend(),
+        sql.to_string(),
+    ))
+    .await?;
+
+    let sql = r#"
+        CREATE INDEX IF NOT EXISTS idx_best_practice_prompts_idempotency
+        ON best_practice_prompts(idempotency_key)
     "#;
 
     db.execute(Statement::from_string(

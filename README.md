@@ -98,6 +98,62 @@ Content-Type: application/json
 DELETE /api/prompts/:id
 ```
 
+### MCP 服务 (JSON-RPC)
+
+如配置 `MCP_API_KEY`，请求需携带 `X-API-Key` 头。
+
+**工具列表**
+```http
+POST /mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/list",
+  "params": {}
+}
+```
+
+**提交最佳实践提示词并优化**
+```http
+POST /mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "best_practice.submit",
+    "arguments": {
+      "title": "代码审查提示词",
+      "content": "请审查这段代码，关注潜在问题和性能。",
+      "category": "code-review",
+      "tags": ["review", "best-practice"],
+      "source": "local"
+    }
+  }
+}
+```
+
+**响应示例**
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"id\":1,\"optimized_content\":\"...\",\"status\":\"ok\",\"warnings\":null,\"raw_hash\":\"...\",\"model\":\"gpt-4o-mini\",\"trace_id\":\"...\",\"error\":null}"
+      }
+    ],
+    "isError": false
+  }
+}
+```
+
 #### 搜索和过滤
 
 **搜索提示词**
@@ -203,6 +259,20 @@ agentPromptWeb/
 DATABASE_URL=sqlite://./prompts.db?mode=rwc
 RUST_LOG=info
 PORT=3000
+```
+
+### MCP/LLM 配置
+
+可选环境变量:
+
+```env
+LLM_API_KEY=your-key
+LLM_BASE_URL=https://api.openai.com/v1
+LLM_MODEL=gpt-4o-mini
+LLM_TIMEOUT_SECS=8
+LLM_PROMPT_VERSION=v1
+# MCP_API_KEY=your-key  # 启用 MCP 接口认证
+# LLM_MODE=mock  # 使用本地 mock 优化（不调用外部接口）
 ```
 
 ## 许可证
